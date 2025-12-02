@@ -12,7 +12,7 @@ from maze import maze
 from mainmenu import MainMenu
 from levelmenu import LevelMenu, LevelGraphics
 
-ASSETS_PATH = r"E:\Semester 3\Grafkom\Projek_Grafkom\assets"
+ASSETS_PATH = "D:\\COLLEGE LIFE\\SEMESTER 3\\GRAFIKA KOMPUTER\\PROJECT\\Game-Edukasi-Labirin\\assets"
 os.makedirs(ASSETS_PATH, exist_ok=True)
 pygame.init()
 info = pygame.display.Info()
