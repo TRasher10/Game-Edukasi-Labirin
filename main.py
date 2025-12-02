@@ -10,7 +10,7 @@ from camera import Camera
 from minimap import Minimap
 from maze import maze
 
-ASSETS_PATH = r"E:\Semester 3\Grafkom\Projek_Grafkom\assets"
+ASSETS_PATH = "D:\\COLLEGE LIFE\\SEMESTER 3\\GRAFIKA KOMPUTER\\PROJECT\\Game-Edukasi-Labirin\\assets"
 os.makedirs(ASSETS_PATH, exist_ok=True)
 pygame.init()
 info = pygame.display.Info()
@@ -105,7 +105,6 @@ class Game:
                     self.screen.blit(self.goal_img, (rx, ry))
                 else:
                     self.screen.blit(self.floor_img, (rx, ry))
-
 
     def draw_shape(self, typ, x, y, sz):
         data = bytearray(sz * sz * 4)

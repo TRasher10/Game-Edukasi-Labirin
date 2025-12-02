@@ -2,7 +2,7 @@ import cairo
 import os
 import math
 
-ASSETS_PATH = r"E:\Semester 3\Grafkom\Projek_Grafkom\assets"
+ASSETS_PATH = "D:\\COLLEGE LIFE\\SEMESTER 3\\GRAFIKA KOMPUTER\\PROJECT\\Game-Edukasi-Labirin\\assets"
 
 # Pastikan folder ada
 os.makedirs(ASSETS_PATH, exist_ok=True)
