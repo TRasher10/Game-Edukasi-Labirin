@@ -2,9 +2,8 @@ import cairo
 import os
 import math
 
-ASSETS_PATH = "D:\\COLLEGE LIFE\\SEMESTER 3\\GRAFIKA KOMPUTER\\PROJECT\\Game-Edukasi-Labirin\\assets"
+ASSETS_PATH = r"E:\Semester 3\Grafkom\Projek_Grafkom\assets"
 
-# Pastikan folder ada
 os.makedirs(ASSETS_PATH, exist_ok=True)
 
 def create_floor(size=180):
@@ -13,19 +12,23 @@ def create_floor(size=180):
     surf = cairo.ImageSurface.create_for_data(data, cairo.FORMAT_ARGB32, size, size)
     ctx = cairo.Context(surf)
 
-    ctx.set_source_rgb(0.27, 0.27, 0.35)
+    # Base tanah coklat
+    ctx.set_source_rgb(0.36, 0.26, 0.19)
     ctx.rectangle(0, 0, size, size)
     ctx.fill()
 
-    ctx.set_source_rgb(0.2, 0.2, 0.28)
-    for i in range(0, size, 30):
-        ctx.move_to(i, 0); ctx.line_to(i, size)
-        ctx.move_to(0, i); ctx.line_to(size, i)
-    ctx.set_line_width(1)
-    ctx.stroke()
+    # Noise tanah 
+    import random
+    for _ in range(500):
+        x = random.randint(0, size)
+        y = random.randint(0, size)
+        r = random.uniform(0.02, 0.04)
+        ctx.set_source_rgba(0.2, 0.15, 0.1, 0.3)
+        ctx.arc(x, y, r * size, 0, 6.28)
+        ctx.fill()
 
     surf.write_to_png(path)
-    print(f"Floor saved: {path}")
+    print(f"Floor (tanah) saved: {path}")
 
 def create_wall(size=180):
     path = os.path.join(ASSETS_PATH, "wall.png")
@@ -33,27 +36,34 @@ def create_wall(size=180):
     surf = cairo.ImageSurface.create_for_data(data, cairo.FORMAT_ARGB32, size, size)
     ctx = cairo.Context(surf)
 
-    ctx.set_source_rgb(0.12, 0.12, 0.18)
+    # Background hijau rumput
+    ctx.set_source_rgb(0.05, 0.45, 0.05)
     ctx.rectangle(0, 0, size, size)
     ctx.fill()
 
-    brick_h = 40
-    for y in range(0, size, brick_h):
-        offset = 20 if (y // brick_h) % 2 == 0 else 0
-        for x in range(-60 + offset, size, 120):
-            ctx.set_source_rgb(0.15, 0.15, 0.22)
-            ctx.rectangle(x, y, 100, brick_h - 8)
-            ctx.fill()
-            ctx.set_source_rgb(0.08, 0.08, 0.12)
-            ctx.rectangle(x, y, 100, brick_h - 8)
-            ctx.stroke()
+    # Fungsi rumput
+    def rumput(x, y):
+        ctx.move_to(x, y)
+        ctx.curve_to(x - 50, y - 50, x + 20, y - 40, x + 25, y - 30)
+        ctx.curve_to(x + 25, y - 30, x + 20, y - 80, x + 50, y - 30)
+        ctx.curve_to(x + 50, y - 30, x + 70, y - 100, x + 80, y - 30)
+        ctx.curve_to(x + 80, y - 30, x + 130, y - 60, x + 100, y)
+        ctx.close_path()
 
-    ctx.set_source_rgba(0, 0, 0, 0.3)
-    ctx.rectangle(0, size*0.7, size, size*0.3)
-    ctx.fill()
+        ctx.set_source_rgb(0, 0.6, 0.1)
+        ctx.fill_preserve()
+
+        ctx.set_source_rgb(0, 0, 0)
+        ctx.stroke()
+
+    # Generate rumput berulang
+    spacing = 90
+    for y in range(size - 20, -40, -spacing):
+        for x in range(-20, size + 40, spacing):
+            rumput(x, y)
 
     surf.write_to_png(path)
-    print(f"Wall saved: {path}")
+    print(f"Wall (rumput) saved: {path}")
 
 def create_goal(size=180):
     path = os.path.join(ASSETS_PATH, "goal.png")

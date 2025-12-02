@@ -2,7 +2,7 @@ import cairo
 import os
 import math
 
-ASSETS_PATH = "D:\\COLLEGE LIFE\\SEMESTER 3\\GRAFIKA KOMPUTER\\PROJECT\\Game-Edukasi-Labirin\\assets"
+ASSETS_PATH = r"E:\Semester 3\Grafkom\Projek_Grafkom\assets"
 os.makedirs(ASSETS_PATH, exist_ok=True)
 
 def create_door_closed(size=500):
@@ -10,37 +10,90 @@ def create_door_closed(size=500):
     data = bytearray(size * size * 4)
     surf = cairo.ImageSurface.create_for_data(data, cairo.FORMAT_ARGB32, size, size)
     ctx = cairo.Context(surf)
-
-    # Pintu merah
-    ctx.set_source_rgb(1.0, 0.1, 0.1)
-    ctx.rectangle(0, 0, size, size)
+    
+    # Background transparan
+    ctx.set_source_rgba(0, 0, 0, 0)
+    ctx.paint()
+    
+    # Warna kayu cokelat
+    wood_color = (0.71, 0.55, 0.40)
+    dark_wood = (0.60, 0.45, 0.30)
+    
+    # Gambar bentuk pintu melengkung 
+    ctx.save()
+    # Body pintu persegi
+    ctx.rectangle(100, 150, 300, 350)
+    ctx.set_source_rgb(*wood_color)
     ctx.fill()
-
-    # Panel
-    ctx.set_source_rgb(0.8, 0.0, 0.0)
-    ctx.rectangle(40, 40, size-80, size//2 - 60)
-    ctx.rectangle(40, size//2 + 20, size-80, size//2 - 60)
+    
+    # Bagian atas melengkung
+    ctx.arc(250, 150, 150, math.pi, 0)
+    ctx.line_to(400, 150)
+    ctx.line_to(100, 150)
+    ctx.close_path()
+    ctx.set_source_rgb(*wood_color)
     ctx.fill()
-
-    # Handle kuning
-    ctx.set_source_rgb(1, 0.9, 0.2)
-    ctx.arc(size - 80, size//2, 45, 0, 2*math.pi)
-    ctx.fill()
-
-    # Gembok hitam
-    ctx.set_source_rgb(0, 0, 0)
-    ctx.set_line_width(30)
-    ctx.arc(size//2, size//2 - 30, 70, 0, 2*math.pi)
+    ctx.restore()
+    
+    # Border gelap pintu
+    ctx.set_line_width(8)
+    ctx.set_source_rgb(*dark_wood)
+    ctx.rectangle(100, 150, 300, 350)
     ctx.stroke()
-    ctx.rectangle(size//2 - 55, size//2 - 30, 110, 100)
-    ctx.fill()
-
-    # Outline putih
-    ctx.set_source_rgb(1, 1, 1)
-    ctx.set_line_width(35)
-    ctx.rectangle(0, 0, size, size)
+    ctx.arc(250, 150, 150, math.pi, 0)
     ctx.stroke()
-
+    
+    # Gambar papan kayu vertikal
+    ctx.set_line_width(3)
+    ctx.set_source_rgb(*dark_wood)
+    for x in range(120, 380, 25):
+        ctx.move_to(x, 160)
+        ctx.line_to(x, 500)
+        ctx.stroke()
+    
+    # Gambar papan lengkung di bagian atas
+    num_lines = 12
+    for i in range(num_lines):
+        angle = math.pi * i / (num_lines - 1)
+        x = 250 + 140 * math.cos(angle)
+        y = 150 - 140 * math.sin(angle)
+        x2 = 250 + 150 * math.cos(angle)
+        y2 = 150 - 150 * math.sin(angle)
+        ctx.move_to(x2, y2)
+        ctx.line_to(x, y)
+        ctx.stroke()
+    
+    # Engsel besi atas
+    ctx.set_source_rgb(0.2, 0.2, 0.2)
+    ctx.set_line_width(12)
+    ctx.move_to(120, 230)
+    ctx.line_to(380, 230)
+    ctx.stroke()
+    
+    # Detail engsel
+    for x_pos in [140, 250, 360]:
+        ctx.arc(x_pos, 230, 6, 0, 2*math.pi)
+        ctx.fill()
+    
+    # Engsel besi bawah
+    ctx.set_line_width(12)
+    ctx.move_to(120, 420)
+    ctx.line_to(380, 420)
+    ctx.stroke()
+    
+    # Detail engsel bawah
+    for x_pos in [140, 250, 360]:
+        ctx.arc(x_pos, 420, 6, 0, 2*math.pi)
+        ctx.fill()
+    
+    # Handle/ring pintu (kiri tengah)
+    ctx.set_source_rgb(0.15, 0.15, 0.15)
+    ctx.arc(150, 340, 15, 0, 2*math.pi)
+    ctx.fill()
+    ctx.set_line_width(4)
+    ctx.arc(150, 340, 20, 0, 2*math.pi)
+    ctx.stroke()
+    
     surf.write_to_png(path)
     print(f"Door closed saved: {path}")
 

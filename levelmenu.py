@@ -12,21 +12,16 @@ class LevelGraphics:
     
     @staticmethod
     def draw_heart(surface, x, y, size, color, is_empty=False):
-        """Gambar hati menggunakan Cairo"""
         ctx = cairo.Context(surface)
         
-        # Shadow
         if not is_empty:
             ctx.set_source_rgba(0, 0, 0, 0.4)
             LevelGraphics._heart_path(ctx, x + 3, y + 3, size)
             ctx.fill()
         
-        # Heart utama
         if is_empty:
-            # Hati kosong (outline saja)
             ctx.set_source_rgba(0.3, 0.3, 0.3, 0.5)
         else:
-            # Hati penuh dengan gradient
             gradient = cairo.RadialGradient(x + size*0.3, y + size*0.3, size*0.2,
                                            x + size*0.5, y + size*0.5, size*0.7)
             gradient.add_color_stop_rgba(0, 1, 0.7, 0.7, 1)
@@ -37,33 +32,26 @@ class LevelGraphics:
         LevelGraphics._heart_path(ctx, x, y, size)
         ctx.fill_preserve()
         
-        # Outline
         ctx.set_source_rgb(0.2, 0, 0)
         ctx.set_line_width(3)
         ctx.stroke()
     
     @staticmethod
     def _heart_path(ctx, x, y, size):
-        """Path untuk bentuk hati"""
         ctx.new_path()
         
-        # Titik bawah hati
         ctx.move_to(x + size/2, y + size)
         
-        # Sisi kanan bawah ke kanan atas
         ctx.curve_to(
             x + size/2, y + size*0.7,
             x + size, y + size*0.7,
             x + size, y + size*0.35
         )
         
-        # Lengkungan kanan atas
         ctx.arc(x + size*0.75, y + size*0.25, size*0.25, 0, math.pi)
         
-        # Lengkungan kiri atas
         ctx.arc(x + size*0.25, y + size*0.25, size*0.25, 0, math.pi)
         
-        # Sisi kiri atas ke kiri bawah
         ctx.curve_to(
             x, y + size*0.7,
             x + size/2, y + size*0.7,
@@ -73,16 +61,14 @@ class LevelGraphics:
     @staticmethod
     def draw_difficulty_button(surface, x, y, width, height, title, description, 
                                color, icon_type, is_hovered=False):
-        """Gambar button pemilihan difficulty yang lebih menarik"""
         ctx = cairo.Context(surface)
         radius = 25
         
-        # Shadow
+        
         ctx.set_source_rgba(0, 0, 0, 0.5)
         LevelGraphics._rounded_rect(ctx, x + 5, y + 5, width, height, radius)
         ctx.fill()
         
-        # Background dengan gradient
         if is_hovered:
             gradient = cairo.LinearGradient(x, y, x, y + height)
             gradient.add_color_stop_rgb(0, color[0]/255*1.3, color[1]/255*1.3, color[2]/255*1.3)
@@ -97,7 +83,6 @@ class LevelGraphics:
         LevelGraphics._rounded_rect(ctx, x, y, width, height, radius)
         ctx.fill()
         
-        # Border dengan glow effect jika hover
         if is_hovered:
             ctx.set_source_rgba(1, 1, 1, 0.7)
             ctx.set_line_width(4)
@@ -107,17 +92,14 @@ class LevelGraphics:
         LevelGraphics._rounded_rect(ctx, x, y, width, height, radius)
         ctx.stroke()
         
-        # Icon area di atas
         icon_size = 100
         icon_x = x + width/2 - icon_size/2
         icon_y = y + 40
         
         if icon_type == 'beginner':
-            # Icon untuk pemula (bintang)
             LevelGraphics._draw_star(ctx, icon_x + icon_size/2, icon_y + icon_size/2, 
                                     icon_size/2, (255, 220, 100))
         elif icon_type == 'expert':
-            # Icon untuk sepuh (3 hati)
             heart_size = 28
             spacing = 35
             start_x = icon_x + icon_size/2 - spacing
@@ -127,7 +109,6 @@ class LevelGraphics:
     
     @staticmethod
     def _draw_star(ctx, cx, cy, radius, color):
-        """Gambar bintang 5 untuk icon pemula"""
         ctx.set_source_rgba(0, 0, 0, 0.3)
         points = 5
         for i in range(points * 2):
@@ -142,7 +123,6 @@ class LevelGraphics:
         ctx.close_path()
         ctx.fill()
         
-        # Bintang dengan gradient
         gradient = cairo.RadialGradient(cx - radius*0.3, cy - radius*0.3, radius*0.2,
                                        cx, cy, radius)
         gradient.add_color_stop_rgb(0, 1, 1, 0.8)
@@ -204,7 +184,6 @@ class LevelMenu:
         self.running = True
     
     def draw_background(self):
-        """Background gradient"""
         for i in range(SH):
             ratio = i / SH
             r = int(25 + (45 - 25) * ratio)
@@ -213,18 +192,15 @@ class LevelMenu:
             pygame.draw.line(self.screen, (r, g, b), (0, i), (SW, i))
     
     def draw_title(self):
-        """Judul halaman"""
         title = self.font_title.render("PILIH TINGKAT KESULITAN", True, (255, 255, 255))
         title_rect = title.get_rect(center=(SW // 2, 150))
         
-        # Shadow
         shadow = self.font_title.render("PILIH TINGKAT KESULITAN", True, (0, 0, 0))
         self.screen.blit(shadow, (title_rect.x + 3, title_rect.y + 3))
         
         self.screen.blit(title, title_rect)
     
     def draw_buttons(self):
-        """Gambar kedua button level"""
         button_data = {
             'beginner': {
                 'title': 'PEMULA',
@@ -245,7 +221,6 @@ class LevelMenu:
             cache_key = f"{key}_{'hover' if is_hovered else 'normal'}"
             data = button_data[key]
             
-            # Selalu render ulang button (lebih aman untuk menghindari key error)
             buffer = bytearray(rect.width * rect.height * 4)
             surf = cairo.ImageSurface.create_for_data(buffer, cairo.FORMAT_ARGB32, 
                                                      rect.width, rect.height)
@@ -257,19 +232,16 @@ class LevelMenu:
             img = pygame.image.frombuffer(bytes(buffer), (rect.width, rect.height), 'ARGB')
             self.screen.blit(img, (rect.x, rect.y))
             
-            # Text title
             title = self.font_button.render(data['title'], True, (255, 255, 255))
             title_rect = title.get_rect(center=(rect.centerx, rect.y + 180))
             self.screen.blit(title, title_rect)
             
-            # Description lines
             for i, line in enumerate(data['desc']):
                 desc = self.font_desc.render(line, True, (230, 230, 230))
                 desc_rect = desc.get_rect(center=(rect.centerx, rect.y + 240 + i * 35))
                 self.screen.blit(desc, desc_rect)
     
     def draw_back_hint(self):
-        """Hint untuk kembali"""
         hint = self.font_desc.render("Tekan ESC untuk kembali", True, (180, 180, 200))
         self.screen.blit(hint, hint.get_rect(center=(SW // 2, SH - 80)))
     
