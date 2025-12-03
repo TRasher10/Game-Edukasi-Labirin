@@ -1,8 +1,9 @@
 import cairo
 import math
 import os
+import random
 
-ASSETS_PATH = r"E:\Semester 3\Grafkom\Projek_Grafkom\assets"
+ASSETS_PATH = r"D:\COLLEGE LIFE\SEMESTER 3\GRAFIKA KOMPUTER\PROJECT\Game-Edukasi-Labirin\assets"
 os.makedirs(ASSETS_PATH, exist_ok=True)
 
 # Ukuran canvas
@@ -89,7 +90,6 @@ def endgameover():
         ctx.fill_preserve()
 
     def draw_background(ctx):
-        """Menggambar background yang sama untuk kedua versi"""
         # Langit 
         ctx.rectangle(0, 0, WIDTH, HEIGHT)
         ctx.set_source_rgb(0.5, 0.8, 1)  
@@ -108,6 +108,16 @@ def endgameover():
         ctx.fill_preserve()
         ctx.set_source_rgb(0, 0, 0)
         ctx.stroke()
+        
+        GROUND_Y = 340
+        for _ in range(800):
+            x = random.randint(0, WIDTH)
+            y = random.randint(GROUND_Y, HEIGHT)
+
+            r = random.uniform(1.5, 2)  # lebih besar biar keliatan
+            ctx.set_source_rgba(0.1, 0.08, 0.05, 0.45)  # lebih gelap dan lebih solid
+            ctx.arc(x, y, r, 0, 6.28)
+            ctx.fill()
 
         # Pohon
         pohon(ctx, 80, HEIGHT-170, 1.1)

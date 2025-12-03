@@ -1,8 +1,9 @@
 import cairo
 import math
 import os
+import random
 
-ASSETS_PATH = r"E:\Semester 3\Grafkom\Projek_Grafkom\assets"
+ASSETS_PATH = r"D:\COLLEGE LIFE\SEMESTER 3\GRAFIKA KOMPUTER\PROJECT\Game-Edukasi-Labirin\assets"
 os.makedirs(ASSETS_PATH, exist_ok=True)
 
 def endgamewin() :
@@ -31,6 +32,17 @@ def endgamewin() :
     ctx.fill_preserve()
     ctx.set_source_rgb(0, 0, 0)
     ctx.stroke()
+    
+    GROUND_Y = 340
+    for _ in range(800):
+        x = random.randint(0, WIDTH)
+        y = random.randint(GROUND_Y, HEIGHT)
+
+        r = random.uniform(1.5, 2)  # lebih besar biar keliatan
+        ctx.set_source_rgba(0.1, 0.08, 0.05, 0.45)  # lebih gelap dan lebih solid
+        ctx.arc(x, y, r, 0, 6.28)
+        ctx.fill()
+
 
     # Pohon
     def pohon(ctx, x, y, scale=1.0):
@@ -146,26 +158,23 @@ def endgamewin() :
     text_y = 130
 
     # Shadow
-    draw_pixel_text(ctx, "YOU WIN", 255, text_y + 6, 8, 0.6, 0.3, 0)
+    draw_pixel_text(ctx, "YOU WIN", 200, text_y + 6, 10, 0.6, 0.3, 0)
 
     # Outline gelap
-    draw_pixel_text(ctx, "YOU WIN", 252, text_y + 4, 8, 0.7, 0.4, 0.1)
+    draw_pixel_text(ctx, "YOU WIN", 198, text_y + 4, 10, 0.7, 0.4, 0.1)
 
     # Teks utama (kuning)
-    draw_pixel_text(ctx, "YOU WIN", 250, text_y, 8, 1, 0.7, 0.1)
+    draw_pixel_text(ctx, "YOU WIN", 196, text_y, 10, 1, 0.7, 0.1)
 
     # Highlight
-    draw_pixel_text(ctx, "YOU WIN", 248, text_y - 2, 8, 1, 0.9, 0.3)
-
-    # Gambar score
+    draw_pixel_text(ctx, "YOU WIN", 194, text_y - 2, 10, 1, 0.9, 0.3)
+    
+    # Teks ESC
     ctx.set_source_rgb(1, 1, 1)
     ctx.select_font_face("monospace", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
-    ctx.set_font_size(24)
-    ctx.move_to(WIDTH - 430, 230)
-    ctx.show_text("SCORE:")
-    ctx.set_source_rgb(1, 0.9, 0)
-    ctx.move_to(WIDTH - 450, 260)
-    ctx.show_text("200 POINTS")
+    ctx.set_font_size(12)
+    ctx.move_to(WIDTH - 520, 290)
+    ctx.show_text("Tekan ESC untuk kembali ke main menu")
 
     # Awan
     def awan(x, y, scale=1):

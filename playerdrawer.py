@@ -2,7 +2,7 @@ import cairo
 import math
 import os
 
-ASSETS_PATH = r"E:\Semester 3\Grafkom\Projek_Grafkom\assets"
+ASSETS_PATH = r"D:\COLLEGE LIFE\SEMESTER 3\GRAFIKA KOMPUTER\PROJECT\Game-Edukasi-Labirin\assets"
 os.makedirs(ASSETS_PATH, exist_ok=True)
 
 def draw_star(ctx, cx, cy, outer_radius, inner_radius):

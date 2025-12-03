@@ -1,7 +1,7 @@
 import pygame
 import os
 
-ASSETS_PATH = r"E:\Semester 3\Grafkom\Projek_Grafkom\assets"
+ASSETS_PATH = r"D:\COLLEGE LIFE\SEMESTER 3\GRAFIKA KOMPUTER\PROJECT\Game-Edukasi-Labirin\assets"
 
 class Player:
     def __init__(self, x, y, tile_size):
