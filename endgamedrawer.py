@@ -114,8 +114,8 @@ def endgameover():
             x = random.randint(0, WIDTH)
             y = random.randint(GROUND_Y, HEIGHT)
 
-            r = random.uniform(1.5, 2)  # lebih besar biar keliatan
-            ctx.set_source_rgba(0.1, 0.08, 0.05, 0.45)  # lebih gelap dan lebih solid
+            r = random.uniform(1.5, 2) 
+            ctx.set_source_rgba(0.1, 0.08, 0.05, 0.45)  
             ctx.arc(x, y, r, 0, 6.28)
             ctx.fill()
 

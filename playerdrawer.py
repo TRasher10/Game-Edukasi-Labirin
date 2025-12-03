@@ -5,8 +5,8 @@ import os
 ASSETS_PATH = r"D:\COLLEGE LIFE\SEMESTER 3\GRAFIKA KOMPUTER\PROJECT\Game-Edukasi-Labirin\assets"
 os.makedirs(ASSETS_PATH, exist_ok=True)
 
+# Fungsi Buat Bintang
 def draw_star(ctx, cx, cy, outer_radius, inner_radius):
-    """Menggambar bintang 5 sudut"""
     points = 5
     ctx.save()
     ctx.translate(cx, cy)
@@ -34,7 +34,7 @@ def draw_robot(ctx, cx, cy, direction="front", frame=0, scale=1.0, idle_bounce=0
     # Hitung offset kaki untuk animasi berjalan
     leg_offset = 5 if frame == 1 else -5
     
-    # ========== VIEW SAMPING KIRI ==========
+    # VIEW SAMPING KIRI
     if direction == "left":
         # Antena (side view)
         ctx.set_source_rgb(0.2, 0.6, 0.8)
@@ -44,12 +44,12 @@ def draw_robot(ctx, cx, cy, direction="front", frame=0, scale=1.0, idle_bounce=0
         ctx.set_source_rgb(0.3, 0.7, 0.9)
         ctx.fill()
         
-        # Kepala (lebih tipis - side view)
+        # Kepala (side view)
         ctx.set_source_rgb(1, 0.85, 0.2)
         ctx.rectangle(-20, -60, 40, 55)
         ctx.fill()
         
-        # Mata samping (1 mata terlihat)
+        # Mata samping 
         ctx.set_source_rgb(0, 0, 0)
         ctx.arc(8, -42, 6, 0, 2*math.pi)
         ctx.fill()
@@ -61,7 +61,7 @@ def draw_robot(ctx, cx, cy, direction="front", frame=0, scale=1.0, idle_bounce=0
         ctx.line_to(15, -28)
         ctx.stroke()
         
-        # Badan (side view - lebih tipis)
+        # Badan (side view)
         ctx.set_source_rgb(0.2, 0.5, 0.9)
         ctx.rectangle(-25, -5, 50, 60)
         ctx.fill()
@@ -70,7 +70,7 @@ def draw_robot(ctx, cx, cy, direction="front", frame=0, scale=1.0, idle_bounce=0
         ctx.set_source_rgb(1, 0.8, 0.1)
         draw_star(ctx, 0, 24, 15, 5)
         
-        # Lengan (hanya 1 lengan terlihat di depan)
+        # Lengan 1 aja
         ctx.set_source_rgb(0.2, 1, 0.5)
         ctx.arc(-28, 10, 7, 0, 2*math.pi)
         ctx.fill()
@@ -83,8 +83,8 @@ def draw_robot(ctx, cx, cy, direction="front", frame=0, scale=1.0, idle_bounce=0
         ctx.arc(-28, 43, 6, 0, 2*math.pi)
         ctx.fill()
         
-        # Kaki (side view - posisi depth)
-        # Kaki belakang (lebih gelap)
+        # Kaki (side view)
+        # Kaki belakang 
         ctx.set_source_rgb(0.25, 0.65, 0.25)
         ctx.arc(8, 61, 6, 0, 2*math.pi)
         ctx.fill()
@@ -97,7 +97,7 @@ def draw_robot(ctx, cx, cy, direction="front", frame=0, scale=1.0, idle_bounce=0
         ctx.rectangle(0, 88 - leg_offset, 16, 12)
         ctx.fill()
         
-        # Kaki depan (lebih terang)
+        # Kaki depan 
         ctx.set_source_rgb(0.3, 0.8, 0.3)
         ctx.arc(-8, 61, 6, 0, 2*math.pi)
         ctx.fill()
@@ -110,7 +110,7 @@ def draw_robot(ctx, cx, cy, direction="front", frame=0, scale=1.0, idle_bounce=0
         ctx.rectangle(-16, 88 + leg_offset, 16, 12)
         ctx.fill()
     
-    # ========== VIEW SAMPING KANAN ==========
+    # VIEW SAMPING KANAN
     elif direction == "right":
         # Antena (side view)
         ctx.set_source_rgb(0.2, 0.6, 0.8)
@@ -125,7 +125,7 @@ def draw_robot(ctx, cx, cy, direction="front", frame=0, scale=1.0, idle_bounce=0
         ctx.rectangle(-20, -60, 40, 55)
         ctx.fill()
         
-        # Mata samping (1 mata terlihat)
+        # Mata samping 
         ctx.set_source_rgb(0, 0, 0)
         ctx.arc(-8, -42, 6, 0, 2*math.pi)
         ctx.fill()
@@ -146,7 +146,7 @@ def draw_robot(ctx, cx, cy, direction="front", frame=0, scale=1.0, idle_bounce=0
         ctx.set_source_rgb(1, 0.8, 0.1)
         draw_star(ctx, 0, 24, 15, 5)
         
-        # Lengan (hanya 1 lengan terlihat di depan)
+        # Lengan 1 aja
         ctx.set_source_rgb(0.2, 1, 0.5)
         ctx.arc(28, 10, 7, 0, 2*math.pi)
         ctx.fill()
