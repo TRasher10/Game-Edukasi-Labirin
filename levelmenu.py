@@ -2,6 +2,8 @@ import pygame
 import cairo
 import math
 from pygame.locals import *
+from audio_manager import get_audio_manager
+
 
 pygame.init()
 info = pygame.display.Info()
@@ -158,6 +160,8 @@ class LevelGraphics:
 
 class LevelMenu:
     def __init__(self):
+        self.audio = get_audio_manager()
+        self.audio.play_music('menu') 
         self.screen = pygame.display.set_mode((SW, SH), FULLSCREEN)
         pygame.display.set_caption("GeoMaze - Pilih Level")
         self.clock = pygame.time.Clock()
@@ -259,6 +263,7 @@ class LevelMenu:
                 return 'back'
             
             if event.type == MOUSEBUTTONDOWN:
+                self.audio.play_sound('click')
                 if self.hovered == 'beginner':
                     return 'beginner'
                 elif self.hovered == 'expert':

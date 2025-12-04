@@ -3,7 +3,7 @@ import math
 import os
 import random
 
-ASSETS_PATH = r"D:\COLLEGE LIFE\SEMESTER 3\GRAFIKA KOMPUTER\PROJECT\Game-Edukasi-Labirin\assets"
+ASSETS_PATH = r"E:\Semester 3\Grafkom\Projek_Grafkom\assets"
 os.makedirs(ASSETS_PATH, exist_ok=True)
 
 def endgamewin() :

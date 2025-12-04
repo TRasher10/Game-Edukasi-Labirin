@@ -3,14 +3,14 @@ import os
 import cairo
 import math
 
-ASSETS_PATH = r"D:\COLLEGE LIFE\SEMESTER 3\GRAFIKA KOMPUTER\PROJECT\Game-Edukasi-Labirin\assets"
+ASSETS_PATH = r"E:\Semester 3\Grafkom\Projek_Grafkom\assets"
 
 class Door:
     def __init__(self, grid_x, grid_y, tile_size):
         self.grid_x = grid_x
         self.grid_y = grid_y
         self.x = grid_x * tile_size
-        self.y = grid_y * tile_size
+        self.y = grid_y * tile_size 
         self.tile_size = tile_size
         self.is_open = False
         self.show_prompt = False  

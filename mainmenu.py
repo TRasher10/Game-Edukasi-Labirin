@@ -2,6 +2,9 @@ import pygame
 import cairo
 import math
 from pygame.locals import *
+from infopage import InfoPage
+from audio_manager import get_audio_manager
+
 
 pygame.init()
 info = pygame.display.Info()
@@ -235,6 +238,8 @@ class MenuGraphics:
 
 class MainMenu:
     def __init__(self):
+        self.audio = get_audio_manager()
+        self.audio.play_music('menu')
         self.screen = pygame.display.set_mode((SW, SH), FULLSCREEN)
         pygame.display.set_caption("GeoMaze - Main Menu")
         self.clock = pygame.time.Clock()
@@ -388,7 +393,9 @@ class MainMenu:
             
             if event.type == MOUSEBUTTONDOWN:
                 if self.hovered:
+                    self.audio.play_sound('click')
                     if self.hovered == 'start':
+                        self.audio.stop_music()
                         return 'start'
                     elif self.hovered == 'quit':
                         self.running = False
@@ -405,17 +412,25 @@ class MainMenu:
             self.clock.tick(FPS)
             
             action = self.handle_events()
+            
             if action == 'start':
                 print("Starting game...")
                 self.running = False
                 return 'start'
-            elif action == 'about':
-                print("About page...")
-            elif action == 'team':
-                print("Team page...")
+                
             elif action == 'quit':
                 self.running = False
                 return 'quit'
+                
+            elif action == 'about':
+                info = InfoPage('about')
+                if info.run() == 'quit':
+                    return 'quit'
+                    
+            elif action == 'team':
+                info = InfoPage('team')
+                if info.run() == 'quit':
+                    return 'quit'
             
             self.draw_background()
             self.draw_floating_shapes()
@@ -423,7 +438,6 @@ class MainMenu:
             self.draw_buttons()
             
             self.o_rotation += 0.01
-            
             pygame.display.flip()
         
         pygame.quit()

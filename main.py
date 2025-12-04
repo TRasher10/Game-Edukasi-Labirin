@@ -11,10 +11,12 @@ from minimap import Minimap
 from maze import maze, maze2
 from mainmenu import MainMenu
 from levelmenu import LevelMenu, LevelGraphics
+from infopage import InfoPage  
 from endgamedrawer import endgameover
 from endgamedrawerwin import endgamewin
+from audio_manager import get_audio_manager
 
-ASSETS_PATH = r"D:\COLLEGE LIFE\SEMESTER 3\GRAFIKA KOMPUTER\PROJECT\Game-Edukasi-Labirin\assets"
+ASSETS_PATH = r"E:\Semester 3\Grafkom\Projek_Grafkom\assets"
 os.makedirs(ASSETS_PATH, exist_ok=True)
 pygame.init()
 info = pygame.display.Info()
@@ -57,9 +59,13 @@ if not os.path.exists (os.path.join(ASSETS_PATH, "endgamewin.png")):
 class Game:
     def __init__(self, difficulty='beginner'):
         self.screen = pygame.display.set_mode((SW, SH), FULLSCREEN)
+        self.audio = get_audio_manager()
+        # self.audio.play_music('game')  
+        self.is_walking = False 
         pygame.display.set_caption("LABIRIN BANGUN DATAR")
         self.clock = pygame.time.Clock()
         self.difficulty = difficulty
+        
 
         # Load & scale textures
         self.floor_img = pygame.transform.smoothscale(
@@ -141,6 +147,7 @@ class Game:
                 rect = pygame.Rect(rx, ry, TILE_SIZE, TILE_SIZE)
                 if not (rect.right >= 0 and rect.left <= SW and rect.bottom >= 0 and rect.top <= SH):
                     continue
+                
                 cell = self.maze[y][x]
                 if cell == 1:
                     self.screen.blit(self.wall_img, (rx, ry))
@@ -285,6 +292,9 @@ class Game:
                         if self.door_with_prompt:
                             self.door_with_prompt.show_prompt = False
                     else:
+                        self.audio.stop_music()  
+                        if self.is_walking:
+                            self.audio.stop_sound('walk')
                         return 'menu'
 
                 if (self.won or self.game_over) and not self.show_endgame_screen:
@@ -321,6 +331,7 @@ class Game:
                     if self.door_with_prompt and not self.show_q:
                         bubble = self.door_with_prompt.get_bubble_rect(self.camera.x, self.camera.y)
                         if bubble.collidepoint(pos):
+                            self.audio.play_sound('click') 
                             self.show_q = True
                             self.current_door = self.door_with_prompt
                             self.door_with_prompt.show_prompt = False
@@ -340,7 +351,7 @@ class Game:
                                 if self.btn_try_again and self.btn_try_again.collidepoint(pos):
                                     self.show_wrong = False
                                     self.selected = None
-                                    self.wrong_answer_time = 0  # PERBAIKAN: reset timer
+                                    self.wrong_answer_time = 0
                         elif self.show_correct and self.btn_continue and self.btn_continue.collidepoint(pos):
                             self.show_correct = self.show_q = False
                             self.selected = None
@@ -352,18 +363,23 @@ class Game:
                                         self.current_door.is_open = True
                                         self.current_door.show_prompt = False
                                         self.show_correct = True
+                                        self.audio.play_sound('correct') 
+                                        self.audio.play_sound('door_open')
                                         self.door_with_prompt = None
                                         self.question.generate_new_question()
                                     else:
                                         if self.difficulty == 'expert':
                                             self.current_lives -= 1
                                         self.show_wrong = True
+                                        self.audio.play_sound('wrong')
 
             if self.difficulty == 'expert' and self.current_lives <= 0 and self.show_wrong:
                 if self.wrong_answer_time == 0:
                     self.wrong_answer_time = pygame.time.get_ticks()
                 elif pygame.time.get_ticks() - self.wrong_answer_time > 2000:
                     self.game_over = True
+                    self.audio.play_sound('lose')  
+                    self.audio.stop_music()
                     self.show_wrong = self.show_q = self.show_correct = self.show_exp = False
                     self.selected = None
                     if self.door_with_prompt:
@@ -380,6 +396,14 @@ class Game:
 
                 if not self.show_q:
                     self.player.move(dx, dy, self.maze, self.doors)
+                    if dx != 0 or dy != 0:
+                        if not self.is_walking:
+                            self.audio.play_sound('walk', loops=-1) 
+                            self.is_walking = True
+                    else:
+                        if self.is_walking:
+                            self.audio.stop_sound('walk')
+                            self.is_walking = False
 
                 self.camera.update(self.player)
 
@@ -399,6 +423,8 @@ class Game:
                 if 0 <= py < len(self.maze) and 0 <= px < len(self.maze[0]) and self.maze[py][px] == 3:
                     if not self.won:
                         self.won = True
+                        self.audio.play_sound('win') 
+                        self.audio.stop_music()
 
             self.screen.fill(SKY_COLOR)
             self.draw_maze()
@@ -462,26 +488,49 @@ class Game:
 
 if __name__ == "__main__":
     while True:
+        # Tampilkan Main Menu
         menu = MainMenu()
         action = menu.run()
+        
+        # Jika user quit dari main menu
         if action == 'quit':
             break
-        if action != 'start':
+        
+        # Jika user klik About
+        elif action == 'about':
+            about_page = InfoPage('about')
+            result = about_page.run()
+            # Setelah selesai lihat about, kembali ke main menu
             continue
-
-        level_menu = LevelMenu()
-        difficulty = level_menu.run()
-        if difficulty not in ['beginner', 'expert']:
-            break
-
-        while True:
-            game = Game(difficulty)
-            result = game.run()
-            if result == 'restart':
+        
+        # Jika user klik Team
+        elif action == 'team':
+            team_page = InfoPage('team')
+            result = team_page.run()
+            # Setelah selesai lihat team, kembali ke main menu
+            continue
+        
+        # Jika user klik Start
+        elif action == 'start':
+            level_menu = LevelMenu()
+            difficulty = level_menu.run()
+            
+            if difficulty not in ['beginner', 'expert']:
                 continue
-            elif result in ['quit', 'menu']:
-                break
-            else:
-                break
+            
+            while True:
+                game = Game(difficulty)
+                result = game.run()
+                
+                if result == 'restart':
+                    continue
+                elif result == 'menu':
+                    # Kembali ke main menu
+                    break
+                elif result == 'quit':
+                    pygame.quit()
+                    exit()
+                else:
+                    break
 
     pygame.quit()
